@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background-color: #0b0d10;
+  color: #e6e8eb;
+}
+
+*:focus-visible {
+  outline: 2px solid #7aa2f7;
+  outline-offset: 2px;
+}
+
+[lang="he"], [dir="rtl"] {
+  direction: rtl;
+}
+
+/* Markdown rendering for assistant answers. Tight spacing, no heavy chrome. */
+.md-answer p { margin: 0 0 0.6rem; }
+.md-answer p:last-child { margin-bottom: 0; }
+.md-answer ul, .md-answer ol { margin: 0.4rem 0 0.6rem; padding-inline-start: 1.4rem; }
+.md-answer ul { list-style: disc; }
+.md-answer ol { list-style: decimal; }
+.md-answer li { margin: 0.15rem 0; }
+.md-answer li > p { margin: 0; }
+.md-answer strong { color: #f1f3f6; font-weight: 600; }
+.md-answer em { font-style: italic; color: #c8cdd4; }
+.md-answer code { background: #1c2027; padding: 0.05rem 0.3rem; border-radius: 3px; font-size: 0.85em; }
+.md-answer pre { background: #1c2027; padding: 0.7rem 0.9rem; border-radius: 6px; overflow-x: auto; margin: 0.5rem 0 0.7rem; }
+.md-answer pre code { background: transparent; padding: 0; }
+.md-answer h1, .md-answer h2, .md-answer h3, .md-answer h4 {
+  font-weight: 600; color: #f1f3f6; margin: 0.7rem 0 0.4rem; line-height: 1.3;
+}
+.md-answer h1 { font-size: 1.05rem; }
+.md-answer h2 { font-size: 1rem; }
+.md-answer h3 { font-size: 0.95rem; }
+.md-answer h4 { font-size: 0.9rem; }
+.md-answer blockquote {
+  border-inline-start: 3px solid #2c333d; padding-inline-start: 0.8rem; color: #aab2bd;
+  margin: 0.4rem 0;
+}
+.md-answer table { border-collapse: collapse; margin: 0.4rem 0; }
+.md-answer th, .md-answer td { border: 1px solid #2c333d; padding: 0.25rem 0.55rem; }
+.md-answer hr { border: none; border-top: 1px solid #2c333d; margin: 0.8rem 0; }
+.md-answer a { color: #7aa2f7; text-decoration: underline; }

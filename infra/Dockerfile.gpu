@@ -1,0 +1,45 @@
+# GPU-enabled image used by both the API and the Celery worker.
+# Both processes load BGE-M3 + BGE-reranker; the worker additionally loads Whisper.
+FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    HF_HOME=/models \
+    TRANSFORMERS_CACHE=/models
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.11 python3.11-venv python3-pip \
+    git curl ca-certificates \
+    ffmpeg libsm6 libxext6 libgl1 \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN ln -sf /usr/bin/python3.11 /usr/bin/python
+
+# uv for fast installs and workspace resolution.
+COPY --from=ghcr.io/astral-sh/uv:0.5.0 /uv /usr/local/bin/uv
+
+WORKDIR /app
+
+# Copy workspace metadata first to leverage Docker layer caching.
+COPY pyproject.toml uv.lock* ./
+COPY packages/rag-core/pyproject.toml packages/rag-core/
+COPY apps/api/pyproject.toml apps/api/
+COPY apps/worker/pyproject.toml apps/worker/
+
+RUN uv sync --no-dev
+
+# Now copy the source.
+COPY packages/rag-core/ packages/rag-core/
+COPY apps/api/ apps/api/
+COPY apps/worker/ apps/worker/
+
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONPATH="/app/apps/api:/app/apps/worker"
+
+# API: uvicorn; Worker: celery. The compose file picks the right command.
+EXPOSE 8000

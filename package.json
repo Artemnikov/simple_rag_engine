@@ -1,0 +1,11 @@
+{
+  "name": "document-rag",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "lint:web": "pnpm --filter web lint"
+  },
+  "packageManager": "pnpm@9.10.0"
+}

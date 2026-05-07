@@ -1,0 +1,9 @@
+# Golden eval set. One JSON object per line.
+# Required: question, ideal_answer
+# Optional: must_cite_doc_ids (UUIDs whose chunks SHOULD appear in answer citations)
+#
+# Replace the placeholders below with real questions tied to documents you've ingested.
+# Mix English / Russian / Hebrew so retrieval quality is measured across languages.
+{"question": "REPLACE: a factual question whose answer is in one of your indexed PDFs", "ideal_answer": "REPLACE: short reference answer", "must_cite_doc_ids": []}
+{"question": "REPLACE: вопрос на русском по проиндексированному документу", "ideal_answer": "REPLACE: короткий эталонный ответ", "must_cite_doc_ids": []}
+{"question": "REPLACE: שאלה בעברית על מסמך שהועלה", "ideal_answer": "REPLACE: תשובת אמת קצרה", "must_cite_doc_ids": []}
